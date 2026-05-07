@@ -1,0 +1,40 @@
+;;Universidade Regional de Blumenau - FURB;;;;;;;;;;;;;;;;
+;;Bacharelado em Ciência de Dados - BCD;;;;;;;;;;;;;;;;
+;;Disciplina: Estatística;;;;;;;;;;;;;;;;
+;;Professor: Dr. Jonathan Gil Müller;;;;;;;;;;;;;;;;
+;;;;;;;;;;;;;;;;;;
+RELATÓRIO: ANÁLISE (parcial) DE BASE DE DADOS;;;;;;;;;;;;;;;;;;
+;;;;;;;;;;;;;;;;;;
+Nome 01:;Vinícius Rafael Zanella;;;;;;;;;;;;;;;;;
+Nome 02:;Gustavo Motta Battisti Archer;;;;;;;;;;;;;;;;;
+;;;;;;;;;;;;;;;;;;
+Link de acesso ao vídeo explicativo:;;https://youtu.be/jMoBhS9Z9S4;;;;;;;;;;;;;;;;
+Link do Google Colab;;https://colab.research.google.com/drive/1lxJnEdTX1dogCJ5cLPwA-jXoV8h8CLwG?usp=sharing;;;;;;;;;;;;;;;;
+1. Informações Gerais do Dataset;;;;;;;;;;;;;;;;;;
+Nome do dataset:;;Student_performance_data_reduzido;;;;;;;;;;;;;;;;
+Número de observações:;;1592;;;;;;;;;;;;;;;;
+Número de Variáveis:;;15;;;;;;;;;;;;;;;;
+Fonte dos dados:;;Kaggle;;;;;;;;;;;;;;;;
+Ano ou período da coleta/registro:;;2024;;;;;;;;;;;;;;;;
+População:;;Estudantes;;;;;;;;;;;;;;;;
+Amostra:;;1592 estudantes;;;;;;;;;;;;;;;;
+;;;;;;;;;;;;;;;;;;
+2. Fichamento das variáveis;;;;;;;;;;;;;;;;;;
+;Identificação da Variável;;;;Qualidade dos Dados;;;Estatística Descritiva (parcial);;;;;;;;;;Interpretação da variável
+;;;;;;;;Medidas de Posição;;;Medidas de Dispersão;;;;;;;
+;Nome da variável; Descrição da variável:;Tipo da variável;Unidade de medida;Existem dados faltantes? Quantos?;Existem valores inconsistentes ou inválidos? Quantos?;Foi necessário realizar algum ajuste ou limpeza nos dados? Descreva.;Média;Mediana;Moda;Mínimo;Máximo;Amplitude;Variância;DesvPad;CV;RV;Resumo descritivo da informação:
+Variável 1;StudentID;identificador único (1001–3392);Qualitativa nominal;-;-;-;-;-;-;-;1001;3392;2391;-;-;-;;-
+Variável 2;Age;idade (15–18);Quantitativa discreta;anos;-;-;-;16;16;15;15;18;3;1,26;1,12;0,07;0,19;Os estudantes têm entre 15 e 18 anos, com média e mediana de 16 anos. A amostra é bastante homogênea em termos de faixa etária, com baixa dispersão (CV = 7%).
+Variável 3;Gender;0=masculino, 1=feminino;Qualitativa nominal;-;-;-;-;-;-;1;-;-;-;-;-;-;;O gênero feminino é o mais frequente na amostra (moda = 1).
+Variável 4;Ethnicity;0=caucasiano, 1=afro-americano, 2=asiático, 3=outro;Qualitativa nominal;-;-;-;-;-;-;0;-;-;-;-;-;-;;Estudantes caucasianos são a categoria mais frequente na amostra (moda = 0).
+Variável 5;ParentalEducation;0=nenhuma, 1=ensino médio, 2=faculdade incompleta, 3=bacharelado, 4=superior avançado;Qualitativa ordinal;-;-;-;-;-;-;2;-;-;-;-;-;-;;A escolaridade mais comum entre os pais é faculdade incompleta (moda = 2), indicando que a maioria dos estudantes vem de famílias com alguma experiência universitária, mas sem formação completa.
+Variável 6;StudyTimeWeekly;horas de estudo por semana (0–20);Quantitativa contínua;horas/semana;-;-;-;10;10;-;0;19,97;19,97;32,53;5,7;0,57;2;Os estudantes estudam em média 10 horas por semana, com alta variabilidade entre eles (CV = 57%). Há grande diferença de dedicação dentro da amostra, variando de 0 a aproximadamente 20 horas semanais.
+Variável 7;Absences;faltas no ano (0–30);Quantitativa discreta;faltas;-;-;-;15;15;13;0;29;29;72,21;8,5;0,566666667;1,93;A média de faltas é de 15 por ano, com alta dispersão (CV = 57%) e amplitude de 29 faltas. Os estudantes variam muito em frequência escolar, o que pode ser um fator agravante para o desempenho acadêmico.
+Variável 8;Tutoring;0=não, 1=sim;Qualitativa nominal;-;-;-;-;-;-;0;-;-;-;-;-;-;;A maioria dos estudantes não recebe tutoria (moda = 0, cerca de 70% da amostra). A minoria que utiliza tutoria (?30%) pode representar um grupo com maior dificuldade acadêmica ou maior engajamento.
+Variável 9;ParentalSupport;0=nenhum, 1=baixo, 2=moderado, 3=alto, 4=muito alto;Qualitativa ordinal;-;-;-;-;-;-;2;-;-;-;-;-;-;;O suporte parental moderado é o mais frequente na amostra (moda = 2). A distribuição indica que a maioria dos estudantes conta com algum nível de apoio familiar, o que pode influenciar positivamente o desempenho escolar.
+Variável 10;Extracurricular;0=não, 1=sim;Qualitativa nominal;-;-;-;-;-;-;0;-;-;-;-;-;-;;A maioria dos estudantes não participa de atividades extracurriculares (moda = 0, ?62%). A participação em atividades extracurriculares é minoritária, o que pode indicar foco acadêmico ou limitações de tempo.
+Variável 11;Sports;0=não, 1=sim;Qualitativa nominal;-;-;-;-;-;-;0;-;-;-;-;-; -;;A prática de esportes é menos comum do que a não-prática (moda = 0, ?69%). Cerca de 31% dos estudantes praticam esportes, o que pode ter relação com disciplina, bem-estar e desempenho acadêmico.
+Variável 12;Music;0=não, 1=sim;Qualitativa nominal;-;-;-;-;-;-;0;-;-;-;-;-; -;;A participação em música é a menos frequente entre as atividades extracurriculares (moda = 0, ?80%). Apenas cerca de 20% dos estudantes tocam algum instrumento ou participam de atividades musicais.
+Variável 13;Volunteering;0=não, 1=sim;Qualitativa nominal;-;-;-;-;-;-;0;-;-;-;-;-;-;;O voluntariado é a atividade menos praticada na amostra (moda = 0, ?85%). Apenas cerca de 15% dos estudantes realizam trabalho voluntário, sugerindo baixo engajamento comunitário na faixa etária estudada.
+Variável 14;GPA;média geral (2.0–4.0);Quantitativa contínua;pontos;-;-;-;1,91;1,88;-;0;4;4;0,84;0,91;0,476439791;2,09;A média do GPA é de 1,91 pontos, abaixo do valor mínimo esperado de 2,0, indicando que grande parte dos estudantes está abaixo do desempenho satisfatório. O CV de 48% reflete alta variabilidade no desempenho acadêmico. Há 854 registros com GPA < 2,0, configurando inconsistência com a descrição original do dataset.
+Variável 15;GradeClass;0=A (?3.5), 1=B (3.0–3.49), 2=C (2.5–2.99), 3=D (2.0–2.49), 4=F (<2.0);Qualitativa ordinal;pontos;-;-;-;2,98;4;4;0;4;4;1,54;1,24;0,416107383;1,34;
